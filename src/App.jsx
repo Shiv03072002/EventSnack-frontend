@@ -17,7 +17,7 @@ const router = createBrowserRouter([
       { path: "mobile/otp", element: <MobileOtp/> },
       { path: "email", element: <EmailLogin /> },
       { path: "email/otp", element: <EmailOtp /> },
-      { path: "gps", element: <EventDetected/> },
+      { index: true, element: <EventDetected /> },
       {path: "food", element: <FoodList/> }
     ],
   },
