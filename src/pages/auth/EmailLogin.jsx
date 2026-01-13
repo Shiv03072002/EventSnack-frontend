@@ -28,40 +28,42 @@ const EmailLogin = () => {
 
         {/* Email Input with Icon */}
         <div className="mb-4">
-  <label className="block text-[14px] text-white mb-2">Email address</label>
-  <div className="relative">
-    <div className="absolute left-3 top-1/2 transform -translate-y-1/2">
-      <Mail size={16} className="text-gray-400" />
-    </div>
-    <input
-      type="email"
-      placeholder="user@gmail.com"
-      className="w-full bg-[#1A1A1A] border border-[#1f1f1f] text-white rounded-md pl-10 pr-3 py-4 text-sm outline-none placeholder:text-gray-400"
-    />
-  </div>
-</div>
+          <label className="block text-[14px] text-white mb-2">
+            Email address
+          </label>
+          <div className="relative">
+            <div className="absolute left-3 top-1/2 transform -translate-y-1/2">
+              <Mail size={16} className="text-gray-400" />
+            </div>
+            <input
+              type="email"
+              placeholder="user@gmail.com"
+              className="w-full bg-[#1A1A1A] border border-[#1f1f1f] text-white rounded-md pl-10 pr-3 py-4 text-sm outline-none placeholder:text-gray-400"
+            />
+          </div>
+        </div>
 
-{/* Password Input with Icons */}
-<div className="mb-4">
-  <label className="block text-[14px] text-white mb-2">Password</label>
-  <div className="relative">
-    <div className="absolute left-3 top-1/2 transform -translate-y-1/2">
-      <Lock size={16} className="text-gray-400" />
-    </div>
-    <input
-      type={showPassword ? "text" : "password"}
-      placeholder="**********"
-      className="w-full bg-[#1A1A1A] border border-[#1f1f1f] text-white rounded-md pl-10 pr-10 py-4 text-sm outline-none placeholder:text-gray-400"
-    />
-    <button
-      type="button"
-      onClick={() => setShowPassword(!showPassword)}
-      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
-    >
-      {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-    </button>
-  </div>
-</div>
+        {/* Password Input with Icons */}
+        <div className="mb-4">
+          <label className="block text-[14px] text-white mb-2">Password</label>
+          <div className="relative">
+            <div className="absolute left-3 top-1/2 transform -translate-y-1/2">
+              <Lock size={16} className="text-gray-400" />
+            </div>
+            <input
+              type={showPassword ? "text" : "password"}
+              placeholder="**********"
+              className="w-full bg-[#1A1A1A] border border-[#1f1f1f] text-white rounded-md pl-10 pr-10 py-4 text-sm outline-none placeholder:text-gray-400"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+            >
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
+        </div>
 
         {/* Forgot Password Link */}
         <p className="text-[12px] text-white underline text-left mb-6 cursor-pointer">
@@ -76,9 +78,8 @@ const EmailLogin = () => {
           Continue
         </button>
 
-
-           {/* OR Divider */}
-           <div className="flex items-center my-6 max-w-[160px] mx-auto">
+        {/* OR Divider */}
+        <div className="flex items-center my-6 max-w-[160px] mx-auto">
           <div className="flex-1 h-[1px] bg-[#1f1f1f]" />
           <span className="px-3 text-[12px] text-gray-500">Or</span>
           <div className="flex-1 h-[1px] bg-[#1f1f1f]" />
@@ -103,9 +104,7 @@ const EmailLogin = () => {
       <div className="max-w-[360px] mx-auto w-full pb-6">
         <p className="text-[12px] text-white text-center">
           Don't have an account?{" "}
-          <span className="text-lime-400 cursor-pointer">
-            Sign Up
-          </span>
+          <span className="text-lime-400 cursor-pointer">Sign Up</span>
         </p>
       </div>
     </div>

@@ -1,4 +1,5 @@
 import { ArrowLeft, MapPin, User } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const EventDetected = () => {
   return (
@@ -8,16 +9,16 @@ const EventDetected = () => {
         <div className="mb-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-[13px] text-white flex items-center gap-1">
-                <MapPin size={14} className="text-lime-400" />
+              <p className="text-[16px] text-white flex items-center gap-1">
+                <MapPin size={14} className="text-[#82CD36]" />
                 Location
               </p>
-              <p className="text-[12px] text-white">
+              <p className="text-[14px] text-gray-400">
                 Near Wacken Stadium, Germany
               </p>
             </div>
 
-            <div className="w-9 h-9 rounded-full bg-lime-400 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-full bg-[#82CD36] flex items-center justify-center">
               <User size={18} className="text-white" />
             </div>
           </div>
@@ -27,7 +28,7 @@ const EventDetected = () => {
         </div>
 
         {/* Title */}
-        <h2 className="text-[20px] text-white font-semibold mb-4">
+        <h2 className="text-[20px] text-gray-200 font-semibold mb-4">
           Event detected near you
         </h2>
 
@@ -42,19 +43,19 @@ const EventDetected = () => {
           <div className="p-4 flex gap-4">
             {/* Date */}
             <div
-              className="w-[60px] border border-lime-400 rounded-lg text-center py-2
-  shadow-[0_0_12px_rgba(163,230,53,0.35)]"
+              className="w-[80px] border border-[#82CD36] rounded-lg text-center py-2
+              shadow-[0_0_12px_rgba(163,230,53,0.35)]"
             >
-              <p className="text-[11px] text-lime-400">Dec</p>
-              <p className="text-[20px] font-semibold">19</p>
-              <p className="text-[11px] text-gray-400">2025</p>
+              <p className="text-[18px] text-[#82CD36]">Dec</p>
+              <p className="text-[32px] font-semibold">19</p>
+              <p className="text-[18px] text-gray-400">2025</p>
             </div>
 
             {/* Info */}
-            <div>
-              <h3 className="text-[15px] font-semibold mt-1">Wacken 2025</h3>
-              <p className="text-[13px] text-gray-400 mt-1">Music Festival</p>
-              <p className="text-[12px] text-gray-500 mt-1">
+            <div className="flex flex-col gap-2 justify-center">
+              <h3 className="text-[18px] font-semibold mt-1">Wacken 2025</h3>
+              <p className="text-[16px] text-gray-400 mt-1">Music Festival</p>
+              <p className="text-[16px] text-gray-500 mt-1">
                 Wacken Stadium, Germany
               </p>
             </div>
@@ -62,9 +63,11 @@ const EventDetected = () => {
         </div>
 
         {/* CTA */}
-        <button className="w-full bg-lime-400 text-black py-3 rounded-full text-[14px] font-medium mb-6">
-          Order food at this event
-        </button>
+        <Link to="/food-list">
+          <button className="w-full bg-[#82CD36] text-black py-5 rounded-full text-[16px] font-medium mb-6">
+            Order food at this event
+          </button>
+        </Link>
 
         {/* Spacer to push footer to bottom */}
         <div className="flex-1"></div>
@@ -74,9 +77,9 @@ const EventDetected = () => {
           {/* Divider above footer */}
           <div className="h-px bg-[#1f1f1f] mb-4"></div>
 
-          <p className="text-[12px] text-gray-500 text-center">
+          <p className="text-[16px] text-gray-400 text-center">
             Looking for a different event?{" "}
-            <span className="text-lime-400 cursor-pointer">All Events</span>
+            <span className="text-[#82CD36] cursor-pointer">All Events</span>
           </p>
         </div>
       </div>

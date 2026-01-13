@@ -78,7 +78,7 @@ const SignIn = () => {
         {/* OR Divider */}
         <div className="flex items-center my-6 max-w-[160px] mx-auto">
           <div className="flex-1 h-[1px] bg-[#1f1f1f]" />
-          <span className="px-3 text-[12px] text-gray-500">Or</span>
+          <span className="px-3 text-[12px] text-gray-400">Or</span>
           <div className="flex-1 h-[1px] bg-[#1f1f1f]" />
         </div>
 

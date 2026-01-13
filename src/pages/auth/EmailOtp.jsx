@@ -10,7 +10,7 @@ const MobileOtp = () => {
         {/* Back Arrow */}
         <button
           onClick={() => navigate(-1)}
-          className="mb-6 rounded-full bg-lime-400 p-2"
+          className="mb-6 rounded-full bg-[#82CD36] p-2"
         >
           <ArrowLeft size={22} />
         </button>
@@ -21,7 +21,7 @@ const MobileOtp = () => {
         </h2>
 
         <p className="text-[14px] text-gray-400 mb-6">
-          We've sent a 4-digit code to +91 98765 43210
+        Sent to  +91 98765 43210
         </p>
 
         {/* OTP Inputs */}
@@ -31,13 +31,13 @@ const MobileOtp = () => {
               key={i}
               type="text"
               maxLength={1}
-              className="w-16 h-16 text-center text-2xl font-semibold bg-[#1A1A1A] border border-[#1f1f1f] text-white rounded-md outline-none focus:border-lime-400"
+              className="w-16 h-16 text-center text-2xl font-semibold bg-[#1A1A1A] border border-[#1f1f1f] text-white rounded-md outline-none focus:border-[#82CD36]"
             />
           ))}
         </div>
 
         {/* Verify Button */}
-        <button className="w-full bg-lime-400 text-black py-4 rounded-full text-[14px] font-medium mb-6">
+        <button className="w-full bg-[#82CD36] text-black py-4 rounded-full text-[14px] font-medium mb-6">
           Verify & Continue
         </button>
 

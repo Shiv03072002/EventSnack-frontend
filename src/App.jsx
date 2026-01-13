@@ -7,6 +7,7 @@ import EmailLogin from "./pages/auth/EmailLogin";
 import EmailOtp from "./pages/auth/EmailOtp";
 import EventDetected from "./pages/EventDetected";
 import FoodList from "./pages/FoodList";
+import FoodMenu from "./pages/FoodMenu";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -18,7 +19,8 @@ const router = createBrowserRouter([
       { path: "email", element: <EmailLogin /> },
       { path: "email/otp", element: <EmailOtp /> },
       { index: true, element: <EventDetected /> },
-      {path: "food", element: <FoodList/> }
+      {path: "food-list", element: <FoodList/> },
+      {path: "food-menu", element: <FoodMenu/> }
     ],
   },
 ]);

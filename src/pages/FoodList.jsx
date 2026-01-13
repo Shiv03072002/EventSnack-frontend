@@ -16,7 +16,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
-
+import { Link } from "react-router-dom";
 const FoodList = () => {
   // Filter chips data
   const filterChips = [
@@ -38,7 +38,7 @@ const FoodList = () => {
       rating: 4.6,
       deliveryTime: "10-15 min",
       category: "Snacks",
-      tags: ["Dairy free", "Veg options", "Gluten free", "Spicy",],
+      tags: ["Dairy free", "Veg options", "Gluten free", "Spicy"],
       status: "Open",
       image:
         "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=100&h=100&fit=crop",
@@ -104,11 +104,11 @@ const FoodList = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-black px-4">
+    <div className="min-h-screen bg-[#0F0F0F] px-4">
       <div className="max-w-[360px] mx-auto min-h-screen flex flex-col text-white pt-6 pb-6">
         {/* HEADER */}
         <div className="flex items-center justify-between mb-5">
-          <button className="w-9 h-9 rounded-full bg-lime-400 flex items-center justify-center hover:bg-lime-500 transition-colors">
+          <button className="w-9 h-9 rounded-full bg-[#82CD36] flex items-center justify-center hover:bg-lime-500 transition-colors">
             <ArrowLeft size={18} className="text-black" />
           </button>
 
@@ -119,13 +119,13 @@ const FoodList = () => {
             </p>
           </div>
 
-          <button className="w-9 h-9 rounded-full bg-lime-400 flex items-center justify-center hover:bg-lime-500 transition-colors">
+          <button className="w-9 h-9 rounded-full bg-[#82CD36] flex items-center justify-center hover:bg-lime-500 transition-colors">
             <User size={18} className="text-black" />
           </button>
         </div>
 
         {/* SEARCH */}
-        <div className="flex items-center bg-[#121212] border border-[#1f1f1f] rounded-xl px-3 py-2 mb-4 hover:border-lime-400/50 transition-colors">
+        <div className="flex items-center bg-[#1A1A1A] border border-[#1f1f1f] rounded-sm px-3 py-4 mb-4 hover:border-lime-400/50 transition-colors">
           <Search size={16} className="text-gray-500 mr-2" />
           <input
             placeholder="Search foodies..."
@@ -145,7 +145,7 @@ const FoodList = () => {
               const Icon = chip.icon;
               return (
                 <SwiperSlide key={chip.id} className="!w-auto">
-                  <button className="flex items-center gap-2 px-4 py-2 bg-[#121212] border border-[#1f1f1f] rounded-full text-[12px] text-gray-300 hover:border-lime-400 hover:text-lime-400 transition-colors whitespace-nowrap">
+                  <button className="flex items-center gap-2 px-4 py-2 bg-[#1A1A1A] border border-[#1f1f1f] rounded-full text-[12px] text-gray-300 hover:border-lime-400 hover:text-lime-400 transition-colors whitespace-nowrap">
                     <Icon size={chip.iconSize} />
                     {chip.label}
                   </button>
@@ -167,102 +167,96 @@ const FoodList = () => {
           {foodVendors.map((vendor) => (
             <div
               key={vendor.id}
-              className="bg-[#121212] border border-[#1f1f1f] rounded-xl p-4 hover:border-lime-400/30 transition-colors"
+              className="bg-[#1A1A1A] border border-[#1f1f1f] rounded-xl"
             >
               {/* Vendor Header */}
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-3">
-                  <div className="relative">
-                    <img
-                      src={vendor.image}
-                      alt={vendor.name}
-                      className="w-14 h-14 rounded-full object-cover"
-                    />
-                    <div className="absolute -bottom-1 -right-1 bg-black p-1 rounded-full border border-[#1f1f1f]">
-                      <vendor.icon size={14} className="text-lime-400" />
+              <div className="px-4 pt-4 ">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-3">
+                    <div className="relative">
+                      <img
+                        src={vendor.image}
+                        alt={vendor.name}
+                        className="w-14 h-14 rounded-full object-cover"
+                      />
+                    </div>
+                    <div>
+                      <p className="font-medium text-[15px]">{vendor.name}</p>
                     </div>
                   </div>
-                  <div>
-                    <p className="font-medium text-[15px]">{vendor.name}</p>
-                    <p className="text-[12px] text-gray-500">
-                      {vendor.category}
-                    </p>
-                  </div>
+                  <span
+                    className={`px-3 py-1 ${
+                      vendor.status === "Open" ? "bg-[#82CD36]" : "bg-amber-400"
+                    } text-black text-[11px] rounded-full font-medium`}
+                  >
+                    {vendor.status}
+                  </span>
                 </div>
-                <span
-                  className={`px-3 py-1 ${
-                    vendor.status === "Open" ? "bg-lime-400" : "bg-amber-400"
-                  } text-black text-[11px] rounded-full font-medium`}
-                >
-                  {vendor.status}
-                </span>
               </div>
 
-              {/* Divider */}
-              <div className="h-px bg-[#1f1f1f] mb-4"></div>
+              {/* Divider - Now touches edges */}
+              <div className="h-px bg-[#1f1f1f]"></div>
 
-              <p className="text-[13px] text-gray-400 mb-4">
-                {vendor.description}
-              </p>
+              {/* Description and Content */}
+              <div className="px-4  py-2">
+                <p className="text-[13px] text-gray-400 mb-4">
+                  {vendor.description}
+                </p>
 
-              {/* META INFO - Increased size, removed background and border */}
-              <div className="flex items-center gap-3 mb-4">
+                {/* META INFO */}
+                <div className="flex items-center gap-3 mb-4">
+                  {/* Rating */}
+                  <div className="flex items-center gap-1 px-3 py-1 bg-[#262626] border border-gray-700 rounded-full">
+                    <Star size={14} className="text-lime-400" />
+                    <span className="text-[13px] font-medium text-white">
+                      {vendor.rating}
+                    </span>
+                  </div>
 
-  {/* Rating */}
-  <div className="flex items-center gap-1 px-3 py-1
-    bg-[#121212] border border-[#1f1f1f] rounded-full">
-    <Star size={14} className="text-lime-400" />
-    <span className="text-[13px] font-medium text-white">
-      {vendor.rating}
-    </span>
-  </div>
+                  {/* Delivery Time */}
+                  <div className="flex items-center gap-1 px-3 py-1 bg-[#262626] border border-gray-700 rounded-full">
+                    <Clock size={14} className="text-lime-400" />
+                    <span className="text-[13px] font-medium text-white">
+                      {vendor.deliveryTime}
+                    </span>
+                  </div>
 
-  {/* Delivery Time */}
-  <div className="flex items-center gap-1 px-3 py-1
-    bg-[#121212] border border-[#1f1f1f] rounded-full">
-    <Clock size={14} className="text-lime-400" />
-    <span className="text-[13px] font-medium text-white">
-      {vendor.deliveryTime}
-    </span>
-  </div>
+                  {/* Distance */}
+                  <div className="flex items-center gap-1 px-3 py-1 bg-[#262626] border border-gray-700 rounded-full">
+                    <vendor.icon size={14} className="text-lime-400" />
+                    <span className="text-[13px] font-medium text-white">
+                      {vendor.distance}
+                    </span>
+                  </div>
+                </div>
 
-  {/* Distance */}
-  <div className="flex items-center gap-1 px-3 py-1
-    bg-[#121212] border border-[#1f1f1f] rounded-full">
-    <vendor.icon size={14} className="text-lime-400" />
-    <span className="text-[13px] font-medium text-white">
-      {vendor.distance}
-    </span>
-  </div>
+                {/* TAGS */}
+                <div className="flex flex-wrap gap-3 mb-2">
+                  {vendor.tags.map((tag, index) => (
+                    <div
+                      key={index}
+                      className="flex items-center gap-1 text-[11px] text-white"
+                    >
+                      {/* Lime dot */}
+                      <div className="w-1 h-1 rounded-full bg-[#82CD36]" />
+                      {/* Tag text */}
+                      <span>{tag}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
 
-</div>
-
-
-              {/* TAGS - Removed background and border */}
-              <div className="flex flex-wrap gap-3 mb-5">
-  {vendor.tags.map((tag, index) => (
-    <div
-      key={index}
-      className="flex items-center gap-1 text-[11px] text-white"
-    >
-      {/* Lime dot */}
-      <div className="w-1 h-1 rounded-full bg-lime-400" />
-
-      {/* Tag text */}
-      <span>{tag}</span>
-    </div>
-  ))}
-</div>
-
-
-              {/* Divider */}
-              <div className="h-px bg-[#1f1f1f] mb-4"></div>
+              {/* Divider - Now touches edges */}
+              <div className="h-px bg-[#1f1f1f]"></div>
 
               {/* Action Button */}
-              <button className="w-full flex items-center justify-center gap-2 bg-lime-400 text-black py-3 rounded-full text-[14px] font-medium hover:bg-lime-500 transition-colors">
-                View Menu
-                <ChevronRight size={16} />
-              </button>
+              <div className="p-4">
+  <Link to="/food-menu">
+    <button className="w-full flex items-center justify-center gap-2 bg-[#82CD36] text-black py-3 rounded-full text-[14px] font-medium transition-colors">
+      View Menu
+    </button>
+  </Link>
+</div>
             </div>
           ))}
         </div>
