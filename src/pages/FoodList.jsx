@@ -251,12 +251,12 @@ const FoodList = () => {
 
               {/* Action Button */}
               <div className="p-4">
-  <Link to="/food-menu">
-    <button className="w-full flex items-center justify-center gap-2 bg-[#82CD36] text-black py-3 rounded-full text-[14px] font-medium transition-colors">
-      View Menu
-    </button>
-  </Link>
-</div>
+                <Link to="/food-menu">
+                  <button className="w-full flex items-center justify-center gap-2 bg-[#82CD36] text-black py-3 rounded-full text-[14px] font-medium transition-colors">
+                    View Menu
+                  </button>
+                </Link>
+              </div>
             </div>
           ))}
         </div>

@@ -8,39 +8,38 @@ import {
 } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
-
+import { Link } from "react-router-dom";
 const categories = ["All", "Burger", "Pizza", "Drinks"];
 
 const items = [
-    {
-      id: 1,
-      name: "Classic Cheeseburger",
-      desc: "Chicken patty, cheddar, lettuce",
-      price: "€6.50",
-      qty: 1,
-      image:
-        "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&auto=format&fit=crop",
-    },
-    {
-      id: 2,
-      name: "Savory Taco Delight",
-      desc: "Spicy chicken, melted cheese, fresh cilantro",
-      price: "€5.00",
-      qty: 0,
-      image:
-        "https://images.unsplash.com/photo-1601924582975-7d3f7c7e0c2d?w=400&auto=format&fit=crop",
-    },
-    {
-      id: 3,
-      name: "Margherita Pizza",
-      desc: "Fresh mozzarella, basil, tomato sauce",
-      price: "€8.00",
-      qty: 0,
-      image:
-        "https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=400&auto=format&fit=crop",
-    },
-  ];
-  
+  {
+    id: 1,
+    name: "Classic Cheeseburger",
+    desc: "Chicken patty, cheddar, lettuce",
+    price: "€6.50",
+    qty: 1,
+    image:
+      "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&auto=format&fit=crop",
+  },
+  {
+    id: 2,
+    name: "Savory Taco Delight",
+    desc: "Spicy chicken, melted cheese, fresh cilantro",
+    price: "€5.00",
+    qty: 0,
+    image:
+      "https://images.unsplash.com/photo-1601924582975-7d3f7c7e0c2d?w=400&auto=format&fit=crop",
+  },
+  {
+    id: 3,
+    name: "Margherita Pizza",
+    desc: "Fresh mozzarella, basil, tomato sauce",
+    price: "€8.00",
+    qty: 0,
+    image:
+      "https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=400&auto=format&fit=crop",
+  },
+];
 
 export default function FoodMenu() {
   return (
@@ -76,7 +75,7 @@ export default function FoodMenu() {
           </div>
 
           {/* FILTER CHIPS */}
-         
+
           <div className="mb-3">
             <Swiper slidesPerView="auto" spaceBetween={8}>
               {categories.map((cat) => (
@@ -161,12 +160,14 @@ export default function FoodMenu() {
 
         {/* 🟢 STICKY BOTTOM CART */}
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[360px]">
-          <button className="w-full bg-[#82CD36] text-black rounded-full py-4 px-5 flex items-center justify-between font-medium hover:bg-lime-500 transition-colors">
-            <span className="text-[14px]">5 items added | €28.50</span>
-            <span className="flex items-center gap-1 text-[14px]">
-              View cart <ChevronRight size={16} />
-            </span>
-          </button>
+          <Link to="/cart">
+            <button className="w-full bg-[#82CD36] text-black rounded-full py-4 px-5 flex items-center justify-between font-medium hover:bg-lime-500 transition-colors">
+              <span className="text-[14px]">5 items added | €28.50</span>
+              <span className="flex items-center gap-1 text-[14px]">
+                View cart <ChevronRight size={16} />
+              </span>
+            </button>
+          </Link>
         </div>
       </div>
     </div>
