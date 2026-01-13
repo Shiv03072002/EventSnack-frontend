@@ -12,6 +12,7 @@ import CartPage from "./pages/Cart";
 import CheckOut from "./pages/CheckOut";
 import OrderSuccessPage from "./pages/OrderSuccessPage";
 import AllEvents from "./pages/AllEvents";
+import SplashScreen from "./components/SplashScreen";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -28,7 +29,8 @@ const router = createBrowserRouter([
       {path: "food-menu", element: <FoodMenu/> },
       {path: "cart", element:<CartPage/> },
       {path: "checkout", element:<CheckOut/> },
-      {path: "order-success", element:<OrderSuccessPage/> }
+      {path: "order-success", element:<OrderSuccessPage/> },
+      {path: "order", element:<SplashScreen/> }
     ],
   },
 ]);
