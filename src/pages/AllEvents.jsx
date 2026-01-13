@@ -1,5 +1,14 @@
 import { useState } from "react";
-import { ArrowLeft, User, Search, Music, MapPin, Calendar, ChevronDown } from "lucide-react";
+import {
+  ArrowLeft,
+  User,
+  Search,
+  Music,
+  MapPin,
+  Calendar,
+  ChevronDown,
+  Music2,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "../components/Header";
 
@@ -69,7 +78,7 @@ export default function AllEvents() {
 
   return (
     <div className="min-h-screen bg-[#0F0F0F] px-4">
-      <div className="max-w-[360px] mx-auto min-h-screen flex flex-col text-white">
+      <div className="max-w-[380px] mx-auto min-h-screen flex flex-col text-white">
         {/* STICKY TOP SECTION */}
         <div className="sticky top-0 z-50 bg-[#0F0F0F] pb-4 pt-6">
           {/* HEADER */}
@@ -110,13 +119,12 @@ export default function AllEvents() {
           <div className="flex items-center justify-between mt-6">
             <div>
               <h3 className="text-[16px] font-semibold">Event List</h3>
-              
             </div>
           </div>
         </div>
 
         {/* EVENT LIST - Scrollable Content */}
-        <div className="flex-1 overflow-y-auto pb-6">
+        <div className="flex-1 overflow-y-auto pb-6 pl-1 pt-2">
           <div className="space-y-6">
             {events.map((event) => (
               <div key={event.id} className="flex gap-4">
@@ -130,7 +138,6 @@ export default function AllEvents() {
                     <p className="text-[28px] font-bold leading-tight">
                       {event.day}
                     </p>
-                   
                   </div>
 
                   {/* Timeline Line */}
@@ -139,7 +146,6 @@ export default function AllEvents() {
                   {/* Time */}
                   <div className="text-center">
                     <div className="w-3 h-3 rounded-full border border-[#82CD36] shadow-[0_0_6px_rgba(130,205,54,0.6)] mb-2" />
-                 
                   </div>
                 </div>
 
@@ -157,11 +163,26 @@ export default function AllEvents() {
                       {/* Gradient overlay */}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
                       {/* Text on image */}
-                      <div className="absolute bottom-0 left-0 right-0 p-4">
-                        <h3 className="text-[15px] font-semibold mb-1">{event.title}</h3>
-                        <p className="text-[13px] text-gray-300 mb-2">{event.artist}</p>
+                      <div className="absolute bottom-0 left-0 right-0 p-4 space-y-2">
+                        {/* Event Title */}
                         <div className="flex items-center gap-2">
-                          <MapPin size={12} className="text-gray-400" />
+                          <Calendar size={14} className="text-white" />
+                          <h3 className="text-[15px] font-semibold text-white">
+                            {event.title}
+                          </h3>
+                        </div>
+
+                        {/* Artist / Category */}
+                        <div className="flex items-center gap-2">
+                          <Music2 size={13} className="text-gray-400" />
+                          <p className="text-[13px] text-gray-300">
+                            {event.artist}
+                          </p>
+                        </div>
+
+                        {/* Location */}
+                        <div className="flex items-center gap-2">
+                          <MapPin size={13} className="text-gray-400" />
                           <span className="text-[12px] text-gray-400">
                             {event.location}
                           </span>

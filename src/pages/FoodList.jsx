@@ -107,7 +107,7 @@ const FoodList = () => {
 
   return (
     <div className="min-h-screen bg-[#0F0F0F] px-4">
-      <div className="max-w-[360px] mx-auto min-h-screen flex flex-col text-white">
+      <div className="max-w-[380px] mx-auto min-h-screen flex flex-col text-white">
         {/* STICKY HEADER SECTION */}
         <div className="sticky top-0 z-10 bg-[#0F0F0F] pt-6 pb-4">
           {/* HEADER */}

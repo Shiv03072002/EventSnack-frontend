@@ -5,7 +5,7 @@ import { MousePointer2 } from "lucide-react";
 const EventDetected = () => {
   return (
     <div className="min-h-screen bg-black px-4">
-      <div className="max-w-[360px] mx-auto min-h-screen flex flex-col text-white pt-6 pb-6">
+      <div className="max-w-[380px] mx-auto min-h-screen flex flex-col text-white pt-6 pb-6">
         {/* HEADER */}
         <div className="mb-6">
           <div className="flex items-center justify-between">
@@ -37,11 +37,11 @@ const EventDetected = () => {
         <h2 className="text-[20px] font-semibold mb-6">Event detected near you</h2>
 
         {/* EVENT CARD */}
-        <div className="bg-[#1A1A1A] border border-[#1f1f1f] rounded-xl overflow-hidden mb-6 flex-1">
+        <div className="bg-[#1A1A1A] border border-[#1f1f1f] rounded-xl overflow-hidden mb-6">
           <img
             src="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2"
             alt="event"
-            className="w-full h-[200px] object-cover"
+            className="w-full h-[300px] object-cover"
           />
 
           <div className="p-5 flex gap-5 items-start">
@@ -55,7 +55,7 @@ const EventDetected = () => {
             </div>
 
             {/* INFO */}
-            <div className="flex-1 ">
+            <div className="flex-1">
               <h3 className="text-[18px] font-semibold mb-2">Wacken 2025</h3>
               <p className="text-[14px] text-gray-400 mb-3">Music Festival</p>
               <div className="flex items-center gap-2 text-gray-500">
@@ -74,7 +74,7 @@ const EventDetected = () => {
           </Link>
         </div>
 
-        {/* FOOTER */}
+        {/* FOOTER - Pushed to bottom with flex-1 above */}
         <div className="mt-auto pt-4">
           {/* Divider above footer */}
           <div className="h-px bg-[#1f1f1f] mb-4"></div>

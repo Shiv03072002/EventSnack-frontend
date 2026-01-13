@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 export default function OrderSuccessPage() {
   return (
     <div className="min-h-screen bg-[#0F0F0F] px-4 flex items-center justify-center">
-      <div className="max-w-[360px] w-full text-white text-center">
+      <div className="max-w-[380px] w-full text-white text-center">
 
         {/* SUCCESS ICON */}
         <div className="flex justify-center mb-6">

@@ -97,7 +97,7 @@ export default function CartPage() {
   if (cartItems.length === 0) {
     return (
       <div className="min-h-screen bg-[#0F0F0F] px-4">
-        <div className="max-w-[360px] mx-auto min-h-screen text-white pt-6 pb-6 flex flex-col">
+        <div className="max-w-[380px] mx-auto min-h-screen text-white pt-6 pb-6 flex flex-col">
           {/* HEADER */}
           <Header title="Your Cart" />
 

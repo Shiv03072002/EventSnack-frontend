@@ -114,7 +114,7 @@ export default function FoodMenu() {
 
   return (
     <div className="min-h-screen bg-[#0F0F0F] px-4">
-      <div className="max-w-[360px] mx-auto min-h-screen flex flex-col text-white">
+      <div className="max-w-[380px] mx-auto min-h-screen flex flex-col text-white">
         {/* 🔒 STICKY TOP SECTION */}
         <div className="sticky top-0 z-50 bg-[#0F0F0F] pb-4 pt-6">
           {/* NAVBAR */}
