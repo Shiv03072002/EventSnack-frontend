@@ -9,6 +9,7 @@ import EventDetected from "./pages/EventDetected";
 import FoodList from "./pages/FoodList";
 import FoodMenu from "./pages/FoodMenu";
 import CartPage from "./pages/Cart";
+import CheckOut from "./pages/CheckOut";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -22,7 +23,8 @@ const router = createBrowserRouter([
       { index: true, element: <EventDetected /> },
       {path: "food-list", element: <FoodList/> },
       {path: "food-menu", element: <FoodMenu/> },
-      {path: "cart", element:<CartPage/> }
+      {path: "cart", element:<CartPage/> },
+      {path: "checkout", element:<CheckOut/> }
     ],
   },
 ]);

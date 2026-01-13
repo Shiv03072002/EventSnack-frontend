@@ -1,4 +1,5 @@
 import { ArrowLeft, User, Plus, Minus, ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const cartItems = [
   {
@@ -57,46 +58,45 @@ export default function CartPage() {
 
         {/* CART ITEMS */}
         <div className="bg-[#1A1A1A] border border-[#1f1f1f] rounded-xl mb-5 p-1">
-  {cartItems.map((item, index) => (
-    <div key={item.id}>
-      <div className="p-4 flex gap-4">
-        {/* Image */}
-        <img
-          src={item.image}
-          alt={item.name}
-          className="w-16 h-16 rounded-xl object-cover border border-[#1f1f1f]"
-        />
+          {cartItems.map((item, index) => (
+            <div key={item.id}>
+              <div className="p-4 flex gap-4">
+                {/* Image */}
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="w-16 h-16 rounded-xl object-cover border border-[#1f1f1f]"
+                />
 
-        {/* Content */}
-        <div className="flex-1">
-          <p className="text-[14px] font-medium mb-2">{item.name}</p>
+                {/* Content */}
+                <div className="flex-1">
+                  <p className="text-[14px] font-medium mb-2">{item.name}</p>
 
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3 border border-[#82CD36] rounded-full px-3 py-1.5">
-              <button>
-                <Minus size={14} className="text-[#82CD36]" />
-              </button>
-              <span className="text-sm">{item.qty}</span>
-              <button>
-                <Plus size={14} className="text-[#82CD36]" />
-              </button>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3 border border-[#82CD36] rounded-full px-3 py-1.5">
+                      <button>
+                        <Minus size={14} className="text-[#82CD36]" />
+                      </button>
+                      <span className="text-sm">{item.qty}</span>
+                      <button>
+                        <Plus size={14} className="text-[#82CD36]" />
+                      </button>
+                    </div>
+
+                    <span className="text-[14px] font-medium">
+                      €{item.price.toFixed(2)}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Dotted divider (except last) */}
+              {index < cartItems.length - 1 && (
+                <div className="border-b border-dashed border-[#2A2A2A] mx-4"></div>
+              )}
             </div>
-
-            <span className="text-[14px] font-medium">
-              €{item.price.toFixed(2)}
-            </span>
-          </div>
+          ))}
         </div>
-      </div>
-
-      {/* Dotted divider (except last) */}
-      {index < cartItems.length - 1 && (
-        <div className="border-b border-dashed border-[#2A2A2A] mx-4"></div>
-      )}
-    </div>
-  ))}
-</div>
-
 
         {/* ADD MORE */}
         <button className="text-[#82CD36] text-[13px] mb-6">
@@ -151,14 +151,17 @@ export default function CartPage() {
         </div>
 
         {/* CHECKOUT */}
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[360px]">
-          <button className="w-full bg-[#82CD36] text-black rounded-full py-4 px-5 flex items-center justify-between font-medium">
+        <Link
+          to="/checkout"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[360px]"
+        >
+          <div className="w-full bg-[#82CD36] text-black rounded-full py-4 px-5 flex items-center justify-between font-medium hover:bg-lime-500 transition-colors">
             <span className="text-[14px]">Order total | €30.50</span>
             <span className="flex items-center gap-1 text-[14px]">
               Checkout <ChevronRight size={16} />
             </span>
-          </button>
-        </div>
+          </div>
+        </Link>
       </div>
     </div>
   );
