@@ -76,7 +76,7 @@ export default function AllEvents() {
           <Header title="All Events" />
 
           {/* SEARCH */}
-          <div className="mt-4">
+          <div className="">
             <div className="flex items-center bg-[#1A1A1A] border border-[#1f1f1f] rounded-sm px-3 py-3 hover:border-[#82CD36]/50 transition-colors">
               <Search size={16} className="text-gray-500 mr-2" />
               <input
