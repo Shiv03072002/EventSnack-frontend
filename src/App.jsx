@@ -23,7 +23,7 @@ const router = createBrowserRouter([
       { path: "email", element: <EmailLogin /> },
       { path: "email/otp", element: <EmailOtp /> },
       { index: true, element: <EventDetected /> },
-      { path: "allevents", element:<AllEvents/> },
+      { path: "events", element:<AllEvents/> },
       {path: "food-list", element: <FoodList/> },
       {path: "food-menu", element: <FoodMenu/> },
       {path: "cart", element:<CartPage/> },

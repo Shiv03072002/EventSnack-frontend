@@ -17,6 +17,8 @@ import { Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import { Link } from "react-router-dom";
+import Header from "../components/Header";
+
 const FoodList = () => {
   // Filter chips data
   const filterChips = [
@@ -105,72 +107,63 @@ const FoodList = () => {
 
   return (
     <div className="min-h-screen bg-[#0F0F0F] px-4">
-      <div className="max-w-[360px] mx-auto min-h-screen flex flex-col text-white pt-6 pb-6">
-        {/* HEADER */}
-        <div className="flex items-center justify-between mb-5">
-          <button className="w-9 h-9 rounded-full bg-[#82CD36] flex items-center justify-center hover:bg-lime-500 transition-colors">
-            <ArrowLeft size={18} className="text-black" />
-          </button>
+      <div className="max-w-[360px] mx-auto min-h-screen flex flex-col text-white">
+        {/* STICKY HEADER SECTION */}
+        <div className="sticky top-0 z-10 bg-[#0F0F0F] pt-6 pb-4">
+          {/* HEADER */}
+          <Header title="Wacken 2025" subtitle="Rock Bottom Stadium, Germany" />
 
-          <div className="text-center">
-            <p className="text-[14px] font-medium">Wacken 2025</p>
-            <p className="text-[12px] text-gray-500">
-              Near Wacken Stadium, Germany
-            </p>
+          {/* SEARCH */}
+          <div className="mt-4">
+            <div className="flex items-center bg-[#1A1A1A] border border-[#1f1f1f] rounded-sm px-3 py-3 hover:border-lime-400/50 transition-colors">
+              <Search size={16} className="text-gray-500 mr-2" />
+              <input
+                placeholder="Search foodies..."
+                className="bg-transparent w-full text-sm outline-none placeholder:text-gray-500"
+              />
+            </div>
           </div>
 
-          <button className="w-9 h-9 rounded-full bg-[#82CD36] flex items-center justify-center hover:bg-lime-500 transition-colors">
-            <User size={18} className="text-black" />
-          </button>
-        </div>
+          {/* FILTER CHIPS - Swiper */}
+          <div className="mt-4">
+            <Swiper
+              slidesPerView="auto"
+              spaceBetween={8}
+              modules={[Navigation]}
+              className="filter-swiper"
+            >
+              {filterChips.map((chip) => {
+                const Icon = chip.icon;
+                return (
+                  <SwiperSlide key={chip.id} className="!w-auto">
+                    <button className="flex items-center gap-2 px-4 py-2 bg-[#1A1A1A] border border-[#1f1f1f] rounded-full text-[12px] text-gray-300 hover:border-lime-400 hover:text-lime-400 transition-colors whitespace-nowrap">
+                      <Icon size={chip.iconSize} />
+                      {chip.label}
+                    </button>
+                  </SwiperSlide>
+                );
+              })}
+            </Swiper>
+          </div>
 
-        {/* SEARCH */}
-        <div className="flex items-center bg-[#1A1A1A] border border-[#1f1f1f] rounded-sm px-3 py-4 mb-4 hover:border-lime-400/50 transition-colors">
-          <Search size={16} className="text-gray-500 mr-2" />
-          <input
-            placeholder="Search foodies..."
-            className="bg-transparent w-full text-sm outline-none placeholder:text-gray-500"
-          />
-        </div>
-
-        {/* FILTER CHIPS - Swiper */}
-        <div className="mb-6">
-          <Swiper
-            slidesPerView="auto"
-            spaceBetween={8}
-            modules={[Navigation]}
-            className="filter-swiper"
-          >
-            {filterChips.map((chip) => {
-              const Icon = chip.icon;
-              return (
-                <SwiperSlide key={chip.id} className="!w-auto">
-                  <button className="flex items-center gap-2 px-4 py-2 bg-[#1A1A1A] border border-[#1f1f1f] rounded-full text-[12px] text-gray-300 hover:border-lime-400 hover:text-lime-400 transition-colors whitespace-nowrap">
-                    <Icon size={chip.iconSize} />
-                    {chip.label}
-                  </button>
-                </SwiperSlide>
-              );
-            })}
-          </Swiper>
-        </div>
-
-        {/* TITLE SECTION */}
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <h3 className="text-[16px] font-semibold">Available Foodies</h3>
+          {/* TITLE SECTION */}
+          <div className="flex items-center justify-between mt-6">
+            <div>
+              <h3 className="text-[16px] font-semibold">Available Foodies</h3>
+             
+            </div>
           </div>
         </div>
 
-        {/* FOOD CARDS */}
-        <div className="flex-1 overflow-y-auto space-y-6 pb-4">
+        {/* FOOD CARDS - Scrollable content */}
+        <div className="flex-1 overflow-y-auto space-y-6 pb-6">
           {foodVendors.map((vendor) => (
             <div
               key={vendor.id}
               className="bg-[#1A1A1A] border border-[#1f1f1f] rounded-xl"
             >
               {/* Vendor Header */}
-              <div className="px-4 pt-4 ">
+              <div className="px-5 pt-5">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
                     <div className="relative">
@@ -179,9 +172,11 @@ const FoodList = () => {
                         alt={vendor.name}
                         className="w-14 h-14 rounded-full object-cover"
                       />
+                     
                     </div>
                     <div>
                       <p className="font-medium text-[15px]">{vendor.name}</p>
+                     
                     </div>
                   </div>
                   <span
@@ -194,11 +189,11 @@ const FoodList = () => {
                 </div>
               </div>
 
-              {/* Divider - Now touches edges */}
+              {/* Divider */}
               <div className="h-px bg-[#1f1f1f]"></div>
 
               {/* Description and Content */}
-              <div className="px-4  py-2">
+              <div className="px-5 py-4">
                 <p className="text-[13px] text-gray-400 mb-4">
                   {vendor.description}
                 </p>
@@ -246,31 +241,32 @@ const FoodList = () => {
                 </div>
               </div>
 
-              {/* Divider - Now touches edges */}
+              {/* Divider */}
               <div className="h-px bg-[#1f1f1f]"></div>
 
               {/* Action Button */}
-              <div className="p-4">
+              <div className="p-5">
                 <Link to="/food-menu">
-                  <button className="w-full flex items-center justify-center gap-2 bg-[#82CD36] text-black py-3 rounded-full text-[14px] font-medium transition-colors">
+                  <button className="w-full flex items-center justify-center gap-2 bg-[#82CD36] text-black py-3 rounded-full text-[14px] font-medium transition-colors hover:bg-lime-500">
                     View Menu
+                   
                   </button>
                 </Link>
               </div>
             </div>
           ))}
         </div>
-      </div>
 
-      {/* Swiper CSS overrides */}
-      <style jsx>{`
-        .filter-swiper .swiper-slide:first-child {
-          margin-left: 0 !important;
-        }
-        .filter-swiper .swiper-slide:last-child {
-          margin-right: 0 !important;
-        }
-      `}</style>
+        {/* Swiper CSS overrides */}
+        <style jsx>{`
+          .filter-swiper .swiper-slide:first-child {
+            margin-left: 0 !important;
+          }
+          .filter-swiper .swiper-slide:last-child {
+            margin-right: 0 !important;
+          }
+        `}</style>
+      </div>
     </div>
   );
 };
