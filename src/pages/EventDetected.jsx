@@ -43,7 +43,7 @@ const EventDetected = () => {
           <div className="p-4 flex gap-4">
             {/* Date */}
             <div
-              className="w-[80px] border border-[#82CD36] rounded-lg text-center py-2
+              className="w-[100px]  rounded-lg text-center py-2
               shadow-[0_0_12px_rgba(163,230,53,0.35)]"
             >
               <p className="text-[18px] text-[#82CD36]">Dec</p>

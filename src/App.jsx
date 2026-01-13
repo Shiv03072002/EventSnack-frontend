@@ -11,6 +11,7 @@ import FoodMenu from "./pages/FoodMenu";
 import CartPage from "./pages/Cart";
 import CheckOut from "./pages/CheckOut";
 import OrderSuccessPage from "./pages/OrderSuccessPage";
+import AllEvents from "./pages/AllEvents";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -22,6 +23,7 @@ const router = createBrowserRouter([
       { path: "email", element: <EmailLogin /> },
       { path: "email/otp", element: <EmailOtp /> },
       { index: true, element: <EventDetected /> },
+      { path: "allevents", element:<AllEvents/> },
       {path: "food-list", element: <FoodList/> },
       {path: "food-menu", element: <FoodMenu/> },
       {path: "cart", element:<CartPage/> },
