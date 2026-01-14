@@ -270,9 +270,7 @@ export default function FoodMenu() {
                           <h4 className="font-medium text-[15px]">
                             {item.name}
                           </h4>
-                          <span className="text-[11px] text-gray-500 bg-[#1f1f1f] px-2 py-1 rounded-full">
-                            {item.category}
-                          </span>
+                         
                         </div>
                         <p className="text-[13px] text-gray-400 mb-3">
                           {item.desc}
