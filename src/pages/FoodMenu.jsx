@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import {
   ArrowLeft,
   User,
@@ -20,9 +20,10 @@ const initialItems = [
     name: "Classic Cheeseburger",
     desc: "Chicken patty, cheddar, lettuce",
     price: 6.50,
-    qty: 0, // Changed from 1 to 0
+    qty: 0,
     image:
       "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&auto=format&fit=crop",
+    category: "Burger",
   },
   {
     id: 2,
@@ -32,6 +33,7 @@ const initialItems = [
     qty: 0,
     image:
       "https://images.unsplash.com/photo-1601924582975-7d3f7c7e0c2d?w=400&auto=format&fit=crop",
+    category: "Burger",
   },
   {
     id: 3,
@@ -41,10 +43,64 @@ const initialItems = [
     qty: 0,
     image:
       "https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=400&auto=format&fit=crop",
+    category: "Pizza",
+  },
+  {
+    id: 4,
+    name: "Pepperoni Pizza",
+    desc: "Pepperoni, mozzarella, tomato sauce",
+    price: 9.00,
+    qty: 0,
+    image:
+      "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&auto=format&fit=crop",
+    category: "Pizza",
+  },
+  {
+    id: 5,
+    name: "Coca-Cola",
+    desc: "330ml can",
+    price: 2.50,
+    qty: 0,
+    image:
+      "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400&auto=format&fit=crop",
+    category: "Drinks",
+  },
+  {
+    id: 6,
+    name: "Orange Juice",
+    desc: "Freshly squeezed, 250ml",
+    price: 3.00,
+    qty: 0,
+    image:
+      "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=400&auto=format&fit=crop",
+    category: "Drinks",
+  },
+  {
+    id: 7,
+    name: "BBQ Burger",
+    desc: "Beef patty, BBQ sauce, onion rings",
+    price: 7.50,
+    qty: 0,
+    image:
+      "https://images.unsplash.com/photo-1553979459-d2229ba7433e?w=400&auto=format&fit=crop",
+    category: "Burger",
+  },
+  {
+    id: 8,
+    name: "Veggie Pizza",
+    desc: "Bell peppers, mushrooms, olives, onions",
+    price: 8.50,
+    qty: 0,
+    image:
+      "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&auto=format&fit=crop",
+    category: "Pizza",
   },
 ];
 
 export default function FoodMenu() {
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
+  
   // Load cart from localStorage on component mount
   const [items, setItems] = useState(() => {
     const savedCart = localStorage.getItem("foodCart");
@@ -66,7 +122,25 @@ export default function FoodMenu() {
     return initialItems.map(item => ({ ...item, qty: 0 }));
   });
 
-  // Calculate cart totals
+  // Filter items based on active category and search query
+  const filteredItems = useMemo(() => {
+    return items.filter(item => {
+      // Filter by category
+      const matchesCategory = 
+        activeCategory === "All" || 
+        item.category === activeCategory;
+      
+      // Filter by search query
+      const matchesSearch = 
+        searchQuery === "" ||
+        item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.desc.toLowerCase().includes(searchQuery.toLowerCase());
+      
+      return matchesCategory && matchesSearch;
+    });
+  }, [items, activeCategory, searchQuery]);
+
+  // Calculate cart totals from ALL items (not just filtered)
   const [cartSummary, setCartSummary] = useState({
     totalItems: 0,
     totalPrice: 0,
@@ -112,6 +186,10 @@ export default function FoodMenu() {
     handleQuantityChange(id, 1);
   };
 
+  const handleSearchChange = (e) => {
+    setSearchQuery(e.target.value);
+  };
+
   return (
     <div className="min-h-screen bg-[#0F0F0F] px-4">
       <div className="max-w-[380px] mx-auto min-h-screen flex flex-col text-white">
@@ -122,11 +200,13 @@ export default function FoodMenu() {
 
           {/* SEARCH */}
           <div className="mt-4">
-            <div className="flex items-center bg-[#1A1A1A] border border-[#1f1f1f] rounded-sm px-3 py-3 hover:border-lime-400/50 transition-colors">
+            <div className="flex items-center bg-[#1A1A1A] border border-[#1f1f1f] rounded-sm px-3 py-4 hover:border-lime-400/50 transition-colors">
               <Search size={16} className="text-gray-500 mr-2" />
               <input
                 placeholder="Search food..."
                 className="bg-transparent w-full text-sm outline-none placeholder:text-gray-500"
+                value={searchQuery}
+                onChange={handleSearchChange}
               />
             </div>
           </div>
@@ -137,11 +217,12 @@ export default function FoodMenu() {
               {categories.map((cat) => (
                 <SwiperSlide key={cat} className="!w-auto">
                   <button
+                    onClick={() => setActiveCategory(cat)}
                     className={`px-4 py-2 rounded-full text-[12px] whitespace-nowrap border transition-colors
                       ${
-                        cat === "All"
-                          ? "border-[#82CD36] bg-[#82CD36]/10 text-white"
-                          : "border-[#1f1f1f] text-gray-400 hover:border-lime-400 hover:text-lime-400 bg-[#1A1A1A]"
+                        activeCategory === cat
+                          ? "border-[#82CD36] bg-[#82CD36] text-black font-medium"
+                          : "border-[#1f1f1f] text-gray-400 hover:border-lime-400 hover:text-white bg-[#1A1A1A]"
                       }`}
                   >
                     {cat}
@@ -152,75 +233,100 @@ export default function FoodMenu() {
           </div>
 
           {/* SECTION TITLE */}
-          <div className="mt-6">
+          <div className="mt-6 flex justify-between items-center">
             <h3 className="text-[15px] font-semibold">All Items</h3>
+            {searchQuery && (
+              <span className="text-[12px] text-gray-400">
+                {filteredItems.length} items found
+              </span>
+            )}
           </div>
         </div>
 
         {/* 🧾 SCROLLABLE FOOD LIST */}
         <div className="flex-1 overflow-y-auto pb-24">
-          <div className="bg-[#1A1A1A] border border-[#1f1f1f] rounded-xl hover:border-lime-400/30 transition-colors">
-            {items.map((item, index) => (
-              <div key={item.id}>
-                <div className="p-5">
-                  <div className="flex gap-5">
-                    {/* Text Content */}
-                    <div className="flex-1">
-                      <h4 className="font-medium text-[15px] mb-1">
-                        {item.name}
-                      </h4>
-                      <p className="text-[13px] text-gray-400 mb-3">
-                        {item.desc}
-                      </p>
-                      <p className="text-[16px] font-medium mb-4">
-                        €{item.price.toFixed(2)}
-                      </p>
-
-                      {/* Quantity Controls / Add Button */}
-                      {item.qty > 0 ? (
-                        <div className="flex items-center bg-[#242F18] justify-between w-32 border border-[#82CD36] rounded-full px-4 py-2">
-                          <button 
-                            onClick={() => handleQuantityChange(item.id, -1)}
-                            className="w-6 h-6 flex items-center justify-center hover:bg-[#82CD36]/20 rounded-full transition-colors"
-                          >
-                            <Minus size={14} className="text-[#82CD36]" />
-                          </button>
-                          <span className="text-sm font-medium">
-                            {item.qty}
-                          </span>
-                          <button 
-                            onClick={() => handleQuantityChange(item.id, 1)}
-                            className="w-6 h-6 flex items-center justify-center hover:bg-[#82CD36]/20 rounded-full transition-colors"
-                          >
-                            <Plus size={14} className="text-[#82CD36]" />
-                          </button>
-                        </div>
-                      ) : (
-                        <button 
-                          onClick={() => handleAddItem(item.id)}
-                          className="border border-[#82CD36] bg-[#242F18] text-[#82CD36] px-5 py-2 rounded-full text-sm font-medium hover:bg-[#82CD36]/10 transition-colors"
-                        >
-                          Add +
-                        </button>
-                      )}
-                    </div>
-
-                    {/* Image */}
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="w-28 h-28 rounded-xl object-cover border border-[#1f1f1f]"
-                    />
-                  </div>
-                </div>
-
-                {/* Divider between items (except last) */}
-                {index < items.length - 1 && (
-                  <div className="mx-5 border-b border-dashed border-[#2f2f2f]" />
-                )}
+          {filteredItems.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-12">
+              <div className="w-16 h-16 bg-[#1A1A1A] rounded-full flex items-center justify-center mb-4">
+                <Search size={24} className="text-gray-500" />
               </div>
-            ))}
-          </div>
+              <h3 className="text-lg font-medium text-gray-300 mb-2">No items found</h3>
+              <p className="text-sm text-gray-500 text-center max-w-[250px]">
+                {searchQuery 
+                  ? "Try a different search term or category"
+                  : "No items in this category"
+                }
+              </p>
+            </div>
+          ) : (
+            <div className="bg-[#1A1A1A] border border-[#1f1f1f] rounded-xl hover:border-lime-400/30 transition-colors">
+              {filteredItems.map((item, index) => (
+                <div key={item.id}>
+                  <div className="p-5">
+                    <div className="flex gap-5">
+                      {/* Text Content */}
+                      <div className="flex-1">
+                        <div className="flex items-start justify-between mb-1">
+                          <h4 className="font-medium text-[15px]">
+                            {item.name}
+                          </h4>
+                          <span className="text-[11px] text-gray-500 bg-[#1f1f1f] px-2 py-1 rounded-full">
+                            {item.category}
+                          </span>
+                        </div>
+                        <p className="text-[13px] text-gray-400 mb-3">
+                          {item.desc}
+                        </p>
+                        <p className="text-[16px] font-medium mb-4">
+                          €{item.price.toFixed(2)}
+                        </p>
+
+                        {/* Quantity Controls / Add Button */}
+                        {item.qty > 0 ? (
+                          <div className="flex items-center bg-[#242F18] justify-between w-32 border border-[#82CD36] rounded-full px-4 py-2">
+                            <button 
+                              onClick={() => handleQuantityChange(item.id, -1)}
+                              className="w-6 h-6 flex items-center justify-center hover:bg-[#82CD36]/20 rounded-full transition-colors"
+                            >
+                              <Minus size={14} className="text-[#82CD36]" />
+                            </button>
+                            <span className="text-sm font-medium">
+                              {item.qty}
+                            </span>
+                            <button 
+                              onClick={() => handleQuantityChange(item.id, 1)}
+                              className="w-6 h-6 flex items-center justify-center hover:bg-[#82CD36]/20 rounded-full transition-colors"
+                            >
+                              <Plus size={14} className="text-[#82CD36]" />
+                            </button>
+                          </div>
+                        ) : (
+                          <button 
+                            onClick={() => handleAddItem(item.id)}
+                            className="border border-[#82CD36] bg-[#242F18] text-[#82CD36] px-5 py-2 rounded-full text-sm font-medium hover:bg-[#82CD36]/10 transition-colors"
+                          >
+                            Add +
+                          </button>
+                        )}
+                      </div>
+
+                      {/* Image */}
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="w-28 h-28 rounded-xl object-cover border border-[#1f1f1f]"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Divider between items (except last) */}
+                  {index < filteredItems.length - 1 && (
+                    <div className="mx-5 border-b border-dashed border-[#2f2f2f]" />
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* 🟢 STICKY BOTTOM CART - Only shows if items are in cart */}
