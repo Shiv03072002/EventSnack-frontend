@@ -7,6 +7,7 @@ import {
   Wallet,
   MapPin,
   Clock,
+  MousePointer2
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "../components/Header";
@@ -167,9 +168,9 @@ export default function CheckoutPage() {
         <div className="bg-[#1A1A1A] border border-[#1f1f1f] rounded-xl p-5 mb-4">
           <button
             onClick={() => toggleSection("order")}
-            className="flex items-center justify-between w-full mb-4"
+            className="flex items-center justify-between w-full mb-4 "
           >
-            <h3 className="text-[14px] font-medium">Your order</h3>
+            <h3 className="text-[14px] font-medium ">Your order</h3>
             <ChevronDown
               size={16}
               className={`text-gray-400 transition-transform duration-200 ${
@@ -191,7 +192,7 @@ export default function CheckoutPage() {
                 ))}
               </div>
 
-              <div className="border-t border-[#1f1f1f] mt-4 pt-4 space-y-2 text-[13px] text-gray-400">
+              <div className="border-t border-[#1f1f1f] border-dashed  mt-4 pt-4 space-y-2 text-[13px] text-gray-400">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
                   <span>€{orderSummary.subtotal.toFixed(2)}</span>
@@ -202,7 +203,7 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              <div className="flex justify-between font-medium mt-4 pt-4 border-t border-[#1f1f1f]">
+              <div className="flex justify-between font-medium mt-4 pt-4 border-t border-[#1f1f1f] border-dashed ">
                 <span>Total</span>
                 <span>€{orderSummary.total.toFixed(2)}</span>
               </div>
@@ -214,7 +215,7 @@ export default function CheckoutPage() {
         <div className="bg-[#1A1A1A] border border-[#1f1f1f] rounded-xl p-5 mb-4">
           <button
             onClick={() => toggleSection("pickup")}
-            className="flex items-center justify-between w-full mb-4"
+            className="flex items-center justify-between w-full"
           >
             <h3 className="text-[14px] font-medium">Pickup details</h3>
             <ChevronDown
@@ -225,10 +226,17 @@ export default function CheckoutPage() {
             />
           </button>
 
+          {/* FULL-WIDTH DIVIDER */}
+          <div className="-mx-5 mt-4 border-t border-[#1f1f1f]" />
+
           {sectionsOpen.pickup && (
-            <div className="space-y-4 text-[13px] text-gray-300">
+            <div className="space-y-4 text-[13px] text-gray-300 mt-4">
               <div className="flex items-center gap-3">
-                <MapPin size={16} className="text-gray-400" />
+              <MousePointer2
+                size={16}
+                strokeWidth={2.5}
+                className="text-gray-400 scale-x-[-1] "
+              />
                 <div className="flex-1">
                   <div className="text-gray-400 text-[12px]">
                     Pickup location
@@ -268,6 +276,8 @@ export default function CheckoutPage() {
               }`}
             />
           </button>
+
+          <div className="-mx-5 mt-4 border-t border-[#1f1f1f]" />
 
           {sectionsOpen.payment && (
             <div className="space-y-4 text-[13px]">

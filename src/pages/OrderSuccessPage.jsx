@@ -32,7 +32,7 @@ export default function OrderSuccessPage() {
               <MousePointer2
                 size={16}
                 strokeWidth={2.5}
-                className="text-white scale-x-[-1] fill-white drop-shadow-[0_0_4px_rgba(130,205,54,0.6)]"
+                className="text-gray-400 scale-x-[-1] "
               />
               <span className="flex-1">Pickup location</span>
               <span className="text-gray-400">Gate C</span>
