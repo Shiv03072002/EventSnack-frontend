@@ -5,7 +5,7 @@ import { MousePointer2 } from "lucide-react";
 const EventDetected = () => {
   return (
     <div className="min-h-screen bg-black px-4">
-      <div className="max-w-[380px] mx-auto min-h-screen flex flex-col text-white pt-6 pb-6">
+      <div className="max-w-95 mx-auto min-h-screen flex flex-col text-white pt-6 pb-6">
         {/* HEADER */}
         <div className="mb-6">
           <div className="flex items-center justify-between">
@@ -34,20 +34,22 @@ const EventDetected = () => {
         </div>
 
         {/* TITLE */}
-        <h2 className="text-[20px] font-semibold mb-6">Event detected near you</h2>
+        <h2 className="text-[20px] font-semibold mb-6">
+          Event detected near you
+        </h2>
 
         {/* EVENT CARD */}
         <div className="bg-[#1A1A1A] border border-[#1f1f1f] rounded-xl overflow-hidden mb-6">
           <img
             src="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2"
             alt="event"
-            className="w-full h-[300px] object-cover"
+            className="w-full h-75 object-cover"
           />
 
-          <div className="p-5 flex gap-5 items-start">
+          <div className="p-4 flex gap-5 items-center">
             {/* DATE BOX */}
-            <div className="flex-shrink-0">
-              <div className="w-24 bg-[#1A1A1A] border border-[#1f1f1f] rounded-lg text-center py-3 shadow-[0_0_12px_rgba(163,230,53,0.35)]">
+            <div className="shrink-0">
+              <div className="w-22 bg-[#1A1A1A] border border-[#82CD36]/10 rounded-lg text-center py-3 shadow-[0_0_0_1px_rgba(130,205,54,0.6),0_0_14px_rgba(130,205,54,0.35)]">
                 <p className="text-[14px] text-[#82CD36] font-medium">Dec</p>
                 <p className="text-[32px] font-bold leading-tight mt-1">19</p>
                 <p className="text-[14px] text-gray-400 mt-1">2025</p>
@@ -55,7 +57,7 @@ const EventDetected = () => {
             </div>
 
             {/* INFO */}
-            <div className="flex-1">
+            <div className="flex-1 flex flex-col justify-center">
               <h3 className="text-[18px] font-semibold mb-2">Wacken 2025</h3>
               <p className="text-[14px] text-gray-400 mb-3">Music Festival</p>
               <div className="flex items-center gap-2 text-gray-500">

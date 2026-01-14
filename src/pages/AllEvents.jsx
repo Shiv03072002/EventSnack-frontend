@@ -44,7 +44,7 @@ const events = [
     title: "Jazz on the River",
     type: "Music Festival",
     location: "Riverside Park",
-    image: "https://images.unsplash.com/photo-1518972559570-0cbea9f7c3c5?w=600",
+    image: "https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?w=600",
     time: "6:30 PM",
     artist: "Various Artists",
     category: "Music",
@@ -192,7 +192,7 @@ export default function AllEvents() {
                   {/* LEFT COLUMN - Date & Timeline */}
                   <div className="w-[30%] max-w-[80px] flex flex-col items-center">
                     {/* Date Box */}
-                    <div className="w-full bg-[#1A1A1A] border border-[#1f1f1f] rounded-lg text-center py-4 shadow-[0_0_12px_rgba(130,205,54,0.15)]">
+                    <div className="w-full bg-[#1A1A1A] border border-[#82CD36]/20 rounded-lg text-center py-4  shadow-[0_0_0_1px_rgba(130,205,54,0.6),0_0_14px_rgba(130,205,54,0.35)]">
                       <p className="text-[12px] text-[#82CD36] font-medium mb-1">
                         {event.date}
                       </p>

@@ -49,15 +49,15 @@ export default function CheckoutPage() {
             const slotIndex = parseInt(savedPickupSlot);
             const pickupSlots = [
               "11:00 – 11:30",
-              "12:00 – 12:30", 
+              "12:00 – 12:30",
               "13:00 – 13:30",
               "14:00 – 14:30",
               "15:00 – 15:30",
             ];
             if (slotIndex >= 0 && slotIndex < pickupSlots.length) {
-              setPickupDetails(prev => ({
+              setPickupDetails((prev) => ({
                 ...prev,
-                timeSlot: pickupSlots[slotIndex]
+                timeSlot: pickupSlots[slotIndex],
               }));
             }
           } catch (error) {
@@ -78,9 +78,12 @@ export default function CheckoutPage() {
 
   // Calculate order summary when cart items change
   useEffect(() => {
-    const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    const subtotal = cartItems.reduce(
+      (sum, item) => sum + item.price * item.qty,
+      0
+    );
     const total = subtotal + orderSummary.feesTaxes;
-    
+
     setOrderSummary({
       subtotal: parseFloat(subtotal.toFixed(2)),
       feesTaxes: 2.0,
@@ -96,9 +99,9 @@ export default function CheckoutPage() {
 
   // Toggle section visibility
   const toggleSection = (section) => {
-    setSectionsOpen(prev => ({
+    setSectionsOpen((prev) => ({
       ...prev,
-      [section]: !prev[section]
+      [section]: !prev[section],
     }));
   };
 
@@ -113,9 +116,9 @@ export default function CheckoutPage() {
       orderDate: new Date().toISOString(),
       orderId: `ORDER-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
     };
-    
+
     localStorage.setItem("lastOrder", JSON.stringify(orderData));
-    
+
     // Clear cart and checkout data
     localStorage.removeItem("foodCart");
     localStorage.removeItem("pickupSlot");
@@ -128,13 +131,15 @@ export default function CheckoutPage() {
       <div className="min-h-screen bg-[#0F0F0F] px-4">
         <div className="max-w-[380px] mx-auto min-h-screen text-white pt-6 pb-6 flex flex-col">
           <Header title="Checkout" />
-          
+
           <div className="flex-1 flex flex-col items-center justify-center">
             <div className="text-center mb-8">
               <div className="w-24 h-24 rounded-full bg-[#1A1A1A] border border-[#1f1f1f] flex items-center justify-center mb-4 mx-auto">
                 <div className="text-gray-500 text-4xl">🛒</div>
               </div>
-              <h3 className="text-[16px] font-medium mb-2">Your cart is empty</h3>
+              <h3 className="text-[16px] font-medium mb-2">
+                Your cart is empty
+              </h3>
               <p className="text-[13px] text-gray-400 mb-6">
                 Add items to your cart before checkout
               </p>
@@ -165,8 +170,8 @@ export default function CheckoutPage() {
             className="flex items-center justify-between w-full mb-4"
           >
             <h3 className="text-[14px] font-medium">Your order</h3>
-            <ChevronDown 
-              size={16} 
+            <ChevronDown
+              size={16}
               className={`text-gray-400 transition-transform duration-200 ${
                 sectionsOpen.order ? "rotate-180" : ""
               }`}
@@ -178,7 +183,9 @@ export default function CheckoutPage() {
               <div className="space-y-2 text-[13px] text-gray-300">
                 {cartItems.map((item, index) => (
                   <div key={index} className="flex justify-between">
-                    <span>{item.name} ×{item.qty}</span>
+                    <span>
+                      {item.name} ×{item.qty}
+                    </span>
                     <span>€{(item.price * item.qty).toFixed(2)}</span>
                   </div>
                 ))}
@@ -210,8 +217,8 @@ export default function CheckoutPage() {
             className="flex items-center justify-between w-full mb-4"
           >
             <h3 className="text-[14px] font-medium">Pickup details</h3>
-            <ChevronDown 
-              size={16} 
+            <ChevronDown
+              size={16}
               className={`text-gray-400 transition-transform duration-200 ${
                 sectionsOpen.pickup ? "rotate-180" : ""
               }`}
@@ -223,7 +230,9 @@ export default function CheckoutPage() {
               <div className="flex items-center gap-3">
                 <MapPin size={16} className="text-gray-400" />
                 <div className="flex-1">
-                  <div className="text-gray-400 text-[12px]">Pickup location</div>
+                  <div className="text-gray-400 text-[12px]">
+                    Pickup location
+                  </div>
                   <div>{pickupDetails.location}</div>
                 </div>
               </div>
@@ -231,12 +240,14 @@ export default function CheckoutPage() {
               <div className="flex items-center gap-3">
                 <Clock size={16} className="text-gray-400" />
                 <div className="flex-1">
-                  <div className="text-gray-400 text-[12px]">Time for pickup</div>
+                  <div className="text-gray-400 text-[12px]">
+                    Time for pickup
+                  </div>
                   <div>{pickupDetails.timeSlot}</div>
                 </div>
               </div>
 
-              <div className="text-[12px] text-gray-500 bg-[#121212] rounded-lg px-4 py-3 border border-[#1f1f1f]">
+              <div className="mt-3 inline-flex text-[12px] text-white bg-[#262626] border border-gray-800 rounded-full px-8 py-1">
                 You'll be notified when your order is ready.
               </div>
             </div>
@@ -250,8 +261,8 @@ export default function CheckoutPage() {
             className="flex items-center justify-between w-full mb-4"
           >
             <h3 className="text-[14px] font-medium">Payment method</h3>
-            <ChevronDown 
-              size={16} 
+            <ChevronDown
+              size={16}
               className={`text-gray-400 transition-transform duration-200 ${
                 sectionsOpen.payment ? "rotate-180" : ""
               }`}
@@ -265,9 +276,9 @@ export default function CheckoutPage() {
                   <CreditCard size={16} className="text-gray-400" />
                   <span>Card</span>
                 </div>
-                <input 
-                  type="radio" 
-                  name="payment" 
+                <input
+                  type="radio"
+                  name="payment"
                   value="card"
                   checked={paymentMethod === "card"}
                   onChange={() => handlePaymentMethodChange("card")}
@@ -280,9 +291,9 @@ export default function CheckoutPage() {
                   <Wallet size={16} className="text-gray-400" />
                   <span>Cash (pay at pickup)</span>
                 </div>
-                <input 
-                  type="radio" 
-                  name="payment" 
+                <input
+                  type="radio"
+                  name="payment"
                   value="cash"
                   checked={paymentMethod === "cash"}
                   onChange={() => handlePaymentMethodChange("cash")}

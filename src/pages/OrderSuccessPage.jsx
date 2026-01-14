@@ -1,4 +1,4 @@
-import { Check, MapPin, Clock } from "lucide-react";
+import { Check, MapPin, Clock4 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { MousePointer2 } from "lucide-react";
 
@@ -30,8 +30,9 @@ export default function OrderSuccessPage() {
             {/* Location */}
             <div className="flex items-center gap-2 py-2">
               <MousePointer2
-                size={14}
-                className="text-gray-400 fill-gray-400"
+                size={16}
+                strokeWidth={2.5}
+                className="text-white scale-x-[-1] fill-white drop-shadow-[0_0_4px_rgba(130,205,54,0.6)]"
               />
               <span className="flex-1">Pickup location</span>
               <span className="text-gray-400">Gate C</span>
@@ -39,13 +40,13 @@ export default function OrderSuccessPage() {
 
             {/* Time */}
             <div className="flex items-center gap-2 py-2">
-              <Clock size={14} className="text-gray-400" />
+              <Clock4 size={14} className="text-gray-400 " />
               <span className="flex-1">Time for pickup</span>
               <span className="text-gray-400">11:30 – 12:00</span>
             </div>
 
             {/* Info box */}
-            <div className="mt-3 text-[12px] text-white bg-[#262626] rounded-full text-center px-3 py-2">
+            <div className="mt-3 inline-flex text-[12px] text-white bg-[#262626] border border-gray-800 rounded-full px-8 py-1">
               We’ll notify you when your order is ready.
             </div>
           </div>

@@ -6,6 +6,7 @@ import {
   Plus,
   Minus,
   ChevronRight,
+  Filter,
 } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
@@ -31,8 +32,9 @@ const initialItems = [
     desc: "Spicy chicken, melted cheese, fresh cilantro",
     price: 5.00,
     qty: 0,
-    image:
-      "https://images.unsplash.com/photo-1601924582975-7d3f7c7e0c2d?w=400&auto=format&fit=crop",
+    image: 
+       "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=400&q=80",
+
     category: "Burger",
   },
   {
@@ -81,8 +83,9 @@ const initialItems = [
     desc: "Beef patty, BBQ sauce, onion rings",
     price: 7.50,
     qty: 0,
-    image:
-      "https://images.unsplash.com/photo-1553979459-d2229ba7433e?w=400&auto=format&fit=crop",
+    image: 
+       "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=80",
+
     category: "Burger",
   },
   {
@@ -198,16 +201,19 @@ export default function FoodMenu() {
           {/* NAVBAR */}
           <Header title="Wacken 2025" subtitle="Rock Bottom Stadium, Germany" />
 
-          {/* SEARCH */}
-          <div className="mt-4">
-            <div className="flex items-center bg-[#1A1A1A] border border-[#1f1f1f] rounded-sm px-3 py-4 hover:border-lime-400/50 transition-colors">
-              <Search size={16} className="text-gray-500 mr-2" />
-              <input
-                placeholder="Search food..."
-                className="bg-transparent w-full text-sm outline-none placeholder:text-gray-500"
-                value={searchQuery}
-                onChange={handleSearchChange}
-              />
+          {/* SEARCH AND FILTER ROW */}
+          <div className="flex gap-3 mt-4">
+            {/* SEARCH - Takes 2/3 width */}
+            <div className="flex-1">
+              <div className="flex items-center bg-[#1A1A1A] border border-[#1f1f1f] rounded-sm px-3 py-4 hover:border-lime-400/50 transition-colors">
+                <Search size={16} className="text-gray-500 mr-2" />
+                <input
+                  placeholder="Search food..."
+                  className="bg-transparent w-full text-sm outline-none placeholder:text-gray-500"
+                  value={searchQuery}
+                  onChange={handleSearchChange}
+                />
+              </div>
             </div>
           </div>
 
@@ -218,13 +224,29 @@ export default function FoodMenu() {
                 <SwiperSlide key={cat} className="!w-auto">
                   <button
                     onClick={() => setActiveCategory(cat)}
-                    className={`px-4 py-2 rounded-full text-[12px] whitespace-nowrap border transition-colors
+                    className={`px-4 py-2 rounded-full text-[12px] whitespace-nowrap border transition-colors flex items-center gap-2
                       ${
                         activeCategory === cat
                           ? "border-[#82CD36] bg-[#82CD36] text-black font-medium"
                           : "border-[#1f1f1f] text-gray-400 hover:border-lime-400 hover:text-white bg-[#1A1A1A]"
                       }`}
                   >
+                    {cat === "All" && <Filter size={12} />}
+                    {cat === "Burger" && (
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M5 22h14c1.103 0 2-.897 2-2v-8c0-1.103-.897-2-2-2h-4V8c0-2.757-2.243-5-5-5S5 5.243 5 8v2H4c-1.103 0-2 .897-2 2v8c0 1.103.897 2 2 2h1zM7 8c0-1.654 1.346-3 3-3s3 1.346 3 3v2H7V8zm-3 4h16v8H4v-8z"/>
+                      </svg>
+                    )}
+                    {cat === "Pizza" && (
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5s1.1-2.5 2.5-2.5 2.5 1.1 2.5 2.5-1.1 2.5-2.5 2.5z"/>
+                      </svg>
+                    )}
+                    {cat === "Drinks" && (
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18 6h-2V4c0-1.1-.9-2-2-2H8c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM8 4h8v2H8V4zm10 15H4V8h14v11z"/>
+                      </svg>
+                    )}
                     {cat}
                   </button>
                 </SwiperSlide>
@@ -234,12 +256,15 @@ export default function FoodMenu() {
 
           {/* SECTION TITLE */}
           <div className="mt-6 flex justify-between items-center">
-            <h3 className="text-[15px] font-semibold">All Items</h3>
-            {searchQuery && (
-              <span className="text-[12px] text-gray-400">
-                {filteredItems.length} items found
-              </span>
-            )}
+            <div>
+              <h3 className="text-[15px] font-semibold">All Items</h3>
+              {searchQuery && (
+                <span className="text-[12px] text-gray-400 mt-1">
+                  {filteredItems.length} items found for "{searchQuery}"
+                </span>
+              )}
+            </div>
+            
           </div>
         </div>
 
@@ -267,10 +292,12 @@ export default function FoodMenu() {
                       {/* Text Content */}
                       <div className="flex-1">
                         <div className="flex items-start justify-between mb-1">
-                          <h4 className="font-medium text-[15px]">
-                            {item.name}
-                          </h4>
-                         
+                          <div className="flex items-center gap-2">
+                            <h4 className="font-medium text-[15px]">
+                              {item.name}
+                            </h4>
+                           
+                          </div>
                         </div>
                         <p className="text-[13px] text-gray-400 mb-3">
                           {item.desc}
