@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Mail, Lock, Eye, EyeOff } from "lucide-react";
-
+import { ArrowLeft, Mail, Lock, Eye, ChevronLeft } from "lucide-react";
+import { Link } from "react-router-dom";
 const SignUp = () => {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
@@ -9,13 +9,13 @@ const SignUp = () => {
 
   return (
     <div className="min-h-screen bg-black px-4 flex flex-col">
-      <div className="max-w-[360px] mx-auto text-white pt-6 flex-1 w-full">
+      <div className="max-w-[380px] mx-auto text-white pt-6 flex-1 w-full">
         {/* Back Arrow */}
         <button
           onClick={() => navigate(-1)}
           className="mb-6 rounded-full bg-lime-400 p-2"
         >
-          <ArrowLeft size={22} />
+          <ChevronLeft size={22} />
         </button>
 
         {/* Title */}
@@ -27,7 +27,9 @@ const SignUp = () => {
 
         {/* Email Input with Icon */}
         <div className="mb-4">
-          <label className="block text-[14px] text-white mb-2">Email address</label>
+          <label className="block text-[14px] text-white mb-2">
+            Email address
+          </label>
           <div className="relative">
             <div className="absolute left-3 top-1/2 transform -translate-y-1/2">
               <Mail size={16} className="text-gray-400" />
@@ -42,9 +44,7 @@ const SignUp = () => {
 
         {/* Password Input with Icon */}
         <div className="mb-4">
-          <label className="block text-[14px] text-white mb-2">
-            Password
-          </label>
+          <label className="block text-[14px] text-white mb-2">Password</label>
           <div className="relative">
             <div className="absolute left-3 top-1/2 transform -translate-y-1/2">
               <Lock size={16} className="text-gray-400" />
@@ -119,9 +119,14 @@ const SignUp = () => {
 
       {/* Footer */}
       <div className="max-w-[360px] mx-auto w-full pb-6">
-        <p className="text-[12px] text-white text-center">
-          Already have an account? {""}
-          <span className="text-lime-400 cursor-pointer">Sign In</span>
+        <p className="text-[16px] text-white text-center">
+          Already have an account?{" "}
+          <Link
+            to="/mobile"
+            className="text-lime-400 cursor-pointer hover:underline"
+          >
+            Sign In
+          </Link>
         </p>
       </div>
     </div>

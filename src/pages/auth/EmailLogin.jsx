@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Eye, EyeOff, Mail, Lock } from "lucide-react";
+import { useNavigate,Link } from "react-router-dom";
+import { ArrowLeft, Eye, EyeOff, Mail, Lock ,ChevronLeft} from "lucide-react";
 
 const EmailLogin = () => {
   const navigate = useNavigate();
@@ -8,13 +8,13 @@ const EmailLogin = () => {
 
   return (
     <div className="min-h-screen bg-black px-4 flex flex-col">
-      <div className="max-w-[360px] mx-auto text-white pt-6 flex-1 w-full">
+      <div className="max-w-[380px] mx-auto text-white pt-6 flex-1 w-full">
         {/* Back Arrow */}
         <button
           onClick={() => navigate(-1)}
           className="mb-6 rounded-full bg-lime-400 p-2"
         >
-          <ArrowLeft size={22} />
+          <ChevronLeft size={22} />
         </button>
 
         {/* Title */}
@@ -87,7 +87,7 @@ const EmailLogin = () => {
 
         {/* Mobile Login Option */}
         <p
-          onClick={() => navigate("/login/mobile")}
+          onClick={() => navigate("/mobile")}
           className="text-[14px] text-lime-400 text-center mt-5 cursor-pointer mb-8"
         >
           <span className="text-white"> Sign in </span> using Mobile number
@@ -102,9 +102,14 @@ const EmailLogin = () => {
 
       {/* Footer */}
       <div className="max-w-[360px] mx-auto w-full pb-6">
-        <p className="text-[12px] text-white text-center">
-          Don't have an account?{" "}
-          <span className="text-lime-400 cursor-pointer">Sign Up</span>
+        <p className="text-[16px] text-white text-center">
+        Don’t have an account? {" "}
+          <Link
+            to="/signup"
+            className="text-lime-400 cursor-pointer hover:underline"
+          >
+            Sign Up
+          </Link>
         </p>
       </div>
     </div>

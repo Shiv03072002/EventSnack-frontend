@@ -1,18 +1,18 @@
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft,ChevronLeft } from "lucide-react";
 
 const MobileOtp = () => {
   const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-black px-4 flex flex-col">
-      <div className="max-w-[360px] mx-auto text-white pt-6 flex-1 w-full">
+      <div className="max-w-[380px] mx-auto text-white pt-6 flex-1 w-full">
         {/* Back Arrow */}
         <button
           onClick={() => navigate(-1)}
           className="mb-6 rounded-full bg-[#82CD36] p-2"
         >
-          <ArrowLeft size={22} />
+          <ChevronLeft size={22} />
         </button>
 
         {/* Title */}
