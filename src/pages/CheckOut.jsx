@@ -171,13 +171,18 @@ export default function CheckoutPage() {
             className="flex items-center justify-between w-full mb-4 "
           >
             <h3 className="text-[14px] font-medium ">Your order</h3>
+            
             <ChevronDown
               size={16}
               className={`text-gray-400 transition-transform duration-200 ${
                 sectionsOpen.order ? "rotate-180" : ""
               }`}
             />
+            
           </button>
+  
+          <div className="-mx-5 mt-4 border-t border-[#1f1f1f] mb-4" />
+         
 
           {sectionsOpen.order && (
             <>
